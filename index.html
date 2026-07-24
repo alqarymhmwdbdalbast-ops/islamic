@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التطبيق الإسلامي الشامل</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-crescent"></i>
+                <span>التطبيق الإسلامي الشامل</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-section="home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#" data-section="quran" class="nav-link">القرآن الكريم</a></li>
+                <li><a href="#" data-section="prayer-times" class="nav-link">مواقيت الصلاة</a></li>
+                <li><a href="#" data-section="adhkar" class="nav-link">الأذكار</a></li>
+                <li><a href="#" data-section="asma" class="nav-link">أسماء الله الحسنى</a></li>
+                <li><a href="#" data-section="hadith" class="nav-link">صحيح البخاري</a></li>
+                <li><a href="#" data-section="tasbih" class="nav-link">المسبحة</a></li>
+                <li><a href="#" data-section="qibla" class="nav-link">اتجاه القبلة</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home-section" class="section active">
+            <div class="home-content">
+                <div class="welcome-header">
+                    <h1>السلام عليكم ورحمة الله وبركاته</h1>
+                    <p>تطبيق إسلامي شامل متكامل</p>
+                </div>
+
+                <div class="home-grid">
+                    <div class="home-card" data-section="quran">
+                        <i class="fas fa-book-quran"></i>
+                        <h3>القرآن الكريم</h3>
+                        <p>اقرأ واستمع للقرآن الكريم من أفضل القراء</p>
+                    </div>
+
+                    <div class="home-card" data-section="prayer-times">
+                        <i class="fas fa-mosque"></i>
+                        <h3>مواقيت الصلاة</h3>
+                        <p>تعرف على أوقات الصلاة في موقعك</p>
+                    </div>
+
+                    <div class="home-card" data-section="adhkar">
+                        <i class="fas fa-heart"></i>
+                        <h3>الأذكار اليومية</h3>
+                        <p>أذكار الصباح والمساء والمناسبات</p>
+                    </div>
+
+                    <div class="home-card" data-section="asma">
+                        <i class="fas fa-star"></i>
+                        <h3>أسماء الله الحسنى</h3>
+                        <p>99 اسماً من أسماء الله الحسنى</p>
+                    </div>
+
+                    <div class="home-card" data-section="hadith">
+                        <i class="fas fa-scroll"></i>
+                        <h3>صحيح البخاري</h3>
+                        <p>أحاديث صحيح البخاري مع الشرح</p>
+                    </div>
+
+                    <div class="home-card" data-section="tasbih">
+                        <i class="fas fa-circle-notch"></i>
+                        <h3>المسبحة الإلكترونية</h3>
+                        <p>سبح الله بسهولة وسرعة</p>
+                    </div>
+
+                    <div class="home-card" data-section="qibla">
+                        <i class="fas fa-compass"></i>
+                        <h3>اتجاه القبلة</h3>
+                        <p>عرّف اتجاه القبلة من موقعك</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quran Section -->
+        <section id="quran-section" class="section">
+            <div class="quran-container">
+                <h2>القرآن الكريم</h2>
+                <div class="quran-controls">
+                    <select id="suraSelect" class="select-control">
+                        <option value="">اختر السورة</option>
+                    </select>
+                    <select id="readerSelect" class="select-control">
+                        <option value="">اختر القارئ</option>
+                    </select>
+                </div>
+
+                <div class="quran-content">
+                    <div id="suraInfo" class="sura-info"></div>
+                    <div id="ayasList" class="ayas-list"></div>
+                </div>
+
+                <div id="tafsirModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>التفسير</h3>
+                        <div id="tafsirContent" class="tafsir-content"></div>
+                    </div>
+                </div>
+
+                <div class="audio-player">
+                    <audio id="quranAudio" controls></audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prayer Times Section -->
+        <section id="prayer-times-section" class="section">
+            <div class="prayer-container">
+                <h2>مواقيت الصلاة</h2>
+                <div class="location-input">
+                    <input type="text" id="cityInput" placeholder="أدخل اسم المدينة أو المنطقة">
+                    <button id="getLocationBtn" class="btn-primary">الموقع الحالي</button>
+                    <button id="searchCityBtn" class="btn-primary">بحث</button>
+                </div>
+
+                <div id="prayerTimes" class="prayer-times-grid">
+                    <div class="prayer-card">
+                        <i class="fas fa-sunrise"></i>
+                        <h3>الفجر</h3>
+                        <p id="fajr-time">--:--</p>
+                    </div>
+                    <div class="prayer-card">
+                        <i class="fas fa-sun"></i>
+                        <h3>الشروق</h3>
+                        <p id="sunrise-time">--:--</p>
+                    </div>
+                    <div class="prayer-card">
+                        <i class="fas fa-sun"></i>
+                        <h3>الظهر</h3>
+                        <p id="dhuhr-time">--:--</p>
+                    </div>
+                    <div class="prayer-card">
+                        <i class="fas fa-sun"></i>
+                        <h3>العصر</h3>
+                        <p id="asr-time">--:--</p>
+                    </div>
+                    <div class="prayer-card">
+                        <i class="fas fa-sunset"></i>
+                        <h3>المغرب</h3>
+                        <p id="maghrib-time">--:--</p>
+                    </div>
+                    <div class="prayer-card">
+                        <i class="fas fa-moon"></i>
+                        <h3>العشاء</h3>
+                        <p id="isha-time">--:--</p>
+                    </div>
+                </div>
+
+                <div id="nextPrayer" class="next-prayer-info">
+                    <p>الصلاة القادمة: <span id="nextPrayerName">--</span></p>
+                    <p>الوقت المتبقي: <span id="remainingTime">--</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adhkar Section -->
+        <section id="adhkar-section" class="section">
+            <div class="adhkar-container">
+                <h2>الأذكار</h2>
+                <div class="adhkar-category">
+                    <div class="category-buttons">
+                        <button class="category-btn active" data-category="all">الكل</button>
+                        <button class="category-btn" data-category="morning">أذكار الصباح</button>
+                        <button class="category-btn" data-category="evening">أذكار المساء</button>
+                        <button class="category-btn" data-category="sleep">أذكار النوم</button>
+                        <button class="category-btn" data-category="eating">دعاء الطعام</button>
+                        <button class="category-btn" data-category="general">أذكار عامة</button>
+                    </div>
+                </div>
+
+                <div id="adhkarList" class="adhkar-list"></div>
+            </div>
+        </section>
+
+        <!-- Asma Al-Husna Section -->
+        <section id="asma-section" class="section">
+            <div class="asma-container">
+                <h2>أسماء الله الحسنى</h2>
+                <div class="asma-search">
+                    <input type="text" id="asmaSearch" placeholder="ابحث عن اسم...">
+                </div>
+                <div id="asmaList" class="asma-grid"></div>
+            </div>
+        </section>
+
+        <!-- Hadith Section -->
+        <section id="hadith-section" class="section">
+            <div class="hadith-container">
+                <h2>صحيح البخاري</h2>
+                <div class="hadith-controls">
+                    <input type="text" id="haditSearch" placeholder="ابحث في الأحاديث...">
+                </div>
+
+                <div id="haditList" class="hadith-list"></div>
+            </div>
+        </section>
+
+        <!-- Tasbih Section -->
+        <section id="tasbih-section" class="section">
+            <div class="tasbih-container">
+                <h2>المسبحة الإلكترونية</h2>
+                
+                <div class="tasbih-main">
+                    <div class="tasbih-counter" id="tasbihCounter">0</div>
+                    <button class="tasbih-btn" id="tasbihBtn">سبح</button>
+                    <button class="tasbih-reset-btn" id="resetBtn">إعادة تعيين</button>
+                </div>
+
+                <div class="tasbih-options">
+                    <div class="tasbih-preset">
+                        <h3>سبح الله</h3>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" data-count="33">33 مرة</button>
+                            <button class="preset-btn" data-count="99">99 مرة</button>
+                            <button class="preset-btn" data-count="100">100 مرة</button>
+                        </div>
+                    </div>
+
+                    <div class="tasbih-preset">
+                        <h3>الحمد لله</h3>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" data-count="33">33 مرة</button>
+                            <button class="preset-btn" data-count="99">99 مرة</button>
+                            <button class="preset-btn" data-count="100">100 مرة</button>
+                        </div>
+                    </div>
+
+                    <div class="tasbih-preset">
+                        <h3>لا إله إلا الله</h3>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" data-count="33">33 مرة</button>
+                            <button class="preset-btn" data-count="99">99 مرة</button>
+                            <button class="preset-btn" data-count="100">100 مرة</button>
+                        </div>
+                    </div>
+
+                    <div class="tasbih-preset">
+                        <h3>الله أكبر</h3>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" data-count="33">33 مرة</button>
+                            <button class="preset-btn" data-count="99">99 مرة</button>
+                            <button class="preset-btn" data-count="100">100 مرة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Qibla Section -->
+        <section id="qibla-section" class="section">
+            <div class="qibla-container">
+                <h2>اتجاه القبلة</h2>
+                <canvas id="qiblaCompass" width="300" height="300"></canvas>
+                <div id="qiblaInfo" class="qibla-info">
+                    <p>الدقة: <span id="accuracy">--</span> متر</p>
+                    <p>الاتجاه: <span id="direction">--</span>°</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
